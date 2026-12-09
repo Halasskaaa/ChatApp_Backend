@@ -43,6 +43,20 @@ export class AppService {
     })
   }
 
+  unlikeMessage(messageId: number, userId: number) {
+    return this.db.message.update({
+      where: {id: messageId},
+      data: {
+        likedBy: {
+          disconnect: {
+            id: userId
+          }
+        }
+      }
+    })
+  }
+
+
   getHello(): string {
     return 'Hello World!';
   }

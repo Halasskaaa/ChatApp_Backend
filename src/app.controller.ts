@@ -41,4 +41,15 @@ export class AppController {
       body.userId
     )
   }
+
+  @Post('messages/:id/unlike')
+  unlikeMessage(
+    @Param('id') messageId: string,
+    @Body() body: LikeDto
+  ) {
+    return this.appService.unlikeMessage(
+      Number(messageId),
+      body.userId
+    )
+  }
 }
