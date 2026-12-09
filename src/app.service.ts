@@ -15,6 +15,11 @@ export class AppService {
       }
     })
   }
+
+  likeMessage(messageId: number, userId: number) {
+    
+  }
+
   getHello(): string {
     return 'Hello World!';
   }
