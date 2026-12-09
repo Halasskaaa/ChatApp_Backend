@@ -15,6 +15,15 @@ export class AppController {
     }
   }
 
+  @Get('/channels/:id')
+  getChannel(
+    @Param('id') channelId: string,
+  ) {
+    return this.appService.getChannel(
+      Number(channelId)
+    )
+  }
+
   @Post('/channels/:id/send')
   sendMessageToChannel(
     @Param('id') channelId: string, 

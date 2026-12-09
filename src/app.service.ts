@@ -29,6 +29,20 @@ export class AppService {
     })
   }
 
+  getChannel(channelId: number) {
+    return this.db.channel.findUniqueOrThrow({
+      where: {id: channelId},
+      include: {
+        messages: {
+          include: {
+            sender: true,
+            likedBy: true
+          }
+        }
+      }
+    })
+  }
+
   getHello(): string {
     return 'Hello World!';
   }
