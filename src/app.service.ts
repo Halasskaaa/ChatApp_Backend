@@ -17,7 +17,16 @@ export class AppService {
   }
 
   likeMessage(messageId: number, userId: number) {
-    
+    return this.db.message.update({
+      where: {id: messageId},
+      data: {
+        likedBy: {
+          connect: {
+            id: userId
+          }
+        }
+      }
+    })
   }
 
   getHello(): string {

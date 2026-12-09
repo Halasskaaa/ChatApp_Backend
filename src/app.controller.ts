@@ -27,7 +27,7 @@ export class AppController {
     @Param('id') messageId: string,
     @Body() body: LikeDto
   ) {
-    this.appService.likeMessage(
+    return this.appService.likeMessage(
       Number(messageId),
       body.userId
     )
