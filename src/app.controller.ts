@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Param, Post, Render } from '@nestjs/common';
 import { AppService } from './app.service.js';
-import { SendMessageDto } from './sendmessage.dto.js';
+import { SendMessageDto } from './dtos/sendmessage.dto.js';
 
 @Controller()
 export class AppController {
@@ -14,11 +14,10 @@ export class AppController {
     }
   }
 
-  @Post('/channel/:id/send')
+  @Post('/channels/:id/send')
   sendMessageToChannel(
     @Param('id') channelId: string, 
     @Body() body: SendMessageDto) {
-      this.appService.sendMessageToChannel(body.senderId, Number(channelId), body.content)
-
+      return this.appService.sendMessageToChannel(body.senderId, Number(channelId), body.content);
   }
 }

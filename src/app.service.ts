@@ -7,7 +7,7 @@ export class AppService {
   constructor(private readonly db: PrismaService) {}
 
   sendMessageToChannel(senderId: number, channelId: number, content: string) {
-    this.db.message.create({
+    return this.db.message.create({
       data: {
         senderId,
         channelId,
